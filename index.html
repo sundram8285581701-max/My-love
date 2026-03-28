@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Laddu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: center;
+  font-family: Arial;
+  background: linear-gradient(45deg, #ff4e50, #ff9a9e);
+  color: white;
+}
+
+h1 {
+  margin-top: 40px;
+  font-size: 40px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px white; }
+  to { text-shadow: 0 0 25px yellow; }
+}
+
+img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 10px;
+  border: 3px solid white;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: red;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.heart {
+  position: absolute;
+  color: pink;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { top: -10%; }
+  100% { top: 100%; }
+}
+
+#timer {
+  font-size: 20px;
+  margin-top: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>I LOVE YOU LADDU ❤️</h1>
+
+<!-- Photos -->
+<[![IMG-8883.jpg](https://i.postimg.cc/wxLh2WfQ/IMG-8883.jpg)](https://postimg.cc/c61g4cNv)
+
+<p>You + Me = Forever 💕</p>
+
+<div id="timer"></div>
+
+<button onclick="showLove()">Click for Surprise ❤️</button>
+
+<audio autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/mpeg">
+</audio>
+
+<script>
+function showLove() {
+  alert("I LOVE YOU FOREVER LADDU ❤️😘");
+}
+
+// Countdown (since you met)
+var startDate = new Date("Jan 1, 2024 00:00:00").getTime();
+
+setInterval(function() {
+  var now = new Date().getTime();
+  var diff = now - startDate;
+
+  var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  document.getElementById("timer").innerHTML =
+    "Together for " + days + " days 💕";
+}, 1000);
+
+// Falling hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
